@@ -1,0 +1,68 @@
+{
+  "title": "The extra wash returns late",
+  "note": "Move the trial return to June 4. Both the baseline and the extra wash miss one shirt on June 3, while a spare still covers all mornings.",
+  "input": {
+    "garments": [
+      {
+        "kit": "Lu school M",
+        "clean": 2
+      }
+    ],
+    "wear": [
+      {
+        "kit": "Lu school M",
+        "day": "2026-06-01",
+        "count": 1
+      },
+      {
+        "kit": "Lu school M",
+        "day": "2026-06-02",
+        "count": 1
+      },
+      {
+        "kit": "Lu school M",
+        "day": "2026-06-03",
+        "count": 1
+      }
+    ],
+    "washes": [
+      {
+        "wash": "Monday",
+        "kit": "Lu school M",
+        "send": "2026-06-01",
+        "back": "2026-06-04",
+        "limit": 2,
+        "trial": false
+      },
+      {
+        "wash": "Extra",
+        "kit": "Lu school M",
+        "send": "2026-06-02",
+        "back": "2026-06-04",
+        "limit": 1,
+        "trial": true
+      }
+    ]
+  },
+  "table": "options",
+  "expected": [
+    {
+      "kit": "Lu school M",
+      "scenario": "Baseline",
+      "firstShortage": "2026-06-03",
+      "totalMissed": 1
+    },
+    {
+      "kit": "Lu school M",
+      "scenario": "Spare",
+      "firstShortage": "",
+      "totalMissed": 0
+    },
+    {
+      "kit": "Lu school M",
+      "scenario": "Trial wash",
+      "firstShortage": "2026-06-03",
+      "totalMissed": 1
+    }
+  ]
+}

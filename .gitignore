@@ -1,0 +1,16 @@
+node_modules/
+coverage/
+.env
+.env.*
+*.log
+.DS_Store
+.vscode/
+local/
+*-workspace.json
+*-results.json
+*-comparison.json
+*-report.html
+*-report.txt
+results.html
+my-case.json
+*.csv

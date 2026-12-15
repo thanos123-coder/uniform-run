@@ -1,0 +1,34 @@
+{
+  "name": "Uniform Run",
+  "slug": "uniform-run",
+  "job": "Find when the family will run out of clean school or work clothing under its actual wash and return calendar.",
+  "category": "Household logistics",
+  "color": "#116653",
+  "tint": "#e1f3eb",
+  "story": "A parent, Lu, has two matching school shirts for three mornings. Monday’s shirt returns from laundry on Thursday. Wednesday is short by one. Lu wants to test a Tuesday evening wash returning Wednesday against simply having one spare.",
+  "tables": {
+    "garments": "Use a unique kit code including wearer and size, plus a nonnegative whole count clean at the start. All garments begin clean.",
+    "wear": "Each row requests count whole garments from kit on a day in YYYY-MM-DD. Multiple requests on a date add together.",
+    "washes": "Each wash has a unique wash code, kit, evening send and later morning back dates, a positive whole limit and boolean trial. Mark at most one optional wash per kit."
+  },
+  "method": "For each kit, process morning returns, issue clean units, then send worn units up to each evening limit in wash code order. Record unmet demand without inventing worn garments. Replay with one extra starting unit and separately with the trial wash when supplied. Compare first shortage and total missed units.",
+  "handoff": "Use daily to inspect clean, worn and away counts by scenario. Compare options to choose where to test a spare or a different wash. Verify return dates before relying on them.",
+  "limits": "Kits cannot exchange sizes. Each worn unit needs washing before reuse. Separate kit limits must reflect actual shared capacity.",
+  "checks": "Two shirts leave Wednesday short. One spare closes that gap. A Wednesday evening send cannot satisfy that morning’s request.",
+  "pilot": "Run the next school week alongside your calendar. Record unexpected shortages and avoidable extra wash runs.",
+  "review": {
+    "change": "A wash comparison finds garments sent away past the first peak that could return sooner in unused slots on a later wash.",
+    "guide": "Use fasterReturns to see how many units to hold back from holdFrom and send with sendWith. Check the return against peakDay for the chosen calendar.",
+    "test": "Two units sent in Monday’s slow wash can each use a different fast wash slot before the trial peak. Returning Monday’s batch on the peak morning removes both suggestions.",
+    "limit": "Suggestions assume full demand and require setting garments aside. They leave the original dispatch ledger and stock targets unchanged."
+  },
+  "upgrade": {
+    "table": "stockTargets",
+    "title": "Size the starting wardrobe",
+    "guide": "Check minimumClean for the smallest starting count that meets every recorded morning. Compare extraNeeded across the regular and trial calendars, then check peakDay for the first date requiring that many items.",
+    "example": "The regular calendar needs three shirts by June 3. Including the trial wash reduces the starting requirement to two.",
+    "change": "A separate full-demand replay calculates the minimum clean inventory for each kit and wash calendar.",
+    "limit": "The counts assume the entered evening dispatch order and morning returns. They omit unscheduled wear and shared limits across kits."
+  },
+  "tip": "Washes on the same evening take worn garments in wash-code order. Check dispatches before relying on a trial wash to return a spare."
+}

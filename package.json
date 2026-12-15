@@ -1,0 +1,19 @@
+{
+  "name": "uniform-run",
+  "version": "0.2.0",
+  "description": "Find when the family will run out of clean school or work clothing under its actual wash and return calendar.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "uniform-run": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}

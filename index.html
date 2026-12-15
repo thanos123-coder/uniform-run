@@ -1,0 +1,2040 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Uniform Run · Local workspace</title><style>* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #122f38;
+  --accent: #126455;
+  --gold: #ffbf69;
+  --tint: #e1f3eb;
+  --line: #d5dfdd;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #f5f6f2;
+  font:
+    15px/1.53 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+.wrap {
+  width: min(1160px, 93%);
+  margin: auto;
+}
+header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+.brand,
+.bar,
+.tools,
+.tabs,
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.brand {
+  font-size: 19px;
+  letter-spacing: -0.4px;
+  gap: 12px;
+}
+.bar {
+  justify-content: space-between;
+  gap: 12px;
+}
+.hero {
+  padding: 42px 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font:
+    normal clamp(38px, 5vw, 62px)/1.16 Georgia,
+    serif;
+  letter-spacing: -0.038em;
+  margin: 8px 0 12px;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--accent);
+}
+#job {
+  max-width: 760px;
+  font-size: 18px;
+  color: #425962;
+}
+.offline {
+  flex-shrink: 0;
+  border-left: 3px solid var(--accent);
+  padding: 5px 16px;
+  color: var(--accent);
+  font-weight: 600;
+}
+small {
+  font-size: 13px;
+  font-weight: 400;
+  color: #51636b;
+}
+details {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+}
+#help {
+  max-width: 84ch;
+  line-height: 1.6;
+}
+#help p {
+  margin: 12px 0;
+}
+section {
+  padding: 24px 26px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin: 22px 0 12px;
+  box-shadow: 0 3px 6px #143d3810;
+}
+h2 {
+  font-size: 23px;
+  letter-spacing: -0.5px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  padding: 9px 13px;
+  background: #fff;
+  border: 1px solid #bdcecc;
+  border-radius: 8px;
+  max-width: 100%;
+}
+button {
+  font-size: 14px;
+  font-weight: 550;
+  cursor: pointer;
+  line-height: 1.4;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:not(:disabled):hover {
+  background: #eef3f1;
+  border-color: #789492;
+}
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+button.primary:hover:not(:disabled) {
+  background: var(--ink);
+}
+:focus-visible {
+  outline: 3px solid #b77112;
+  outline-offset: 2px;
+}
+.tabs {
+  gap: 4px;
+  padding-top: 18px;
+}
+.tabs button {
+  border: 1px solid transparent;
+  color: #4a6067;
+}
+.tabs button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--tint);
+  border-color: var(--tint);
+}
+.hint {
+  margin: 14px 0 5px;
+  color: #435962;
+  max-width: 100ch;
+}
+.scroll {
+  overflow: auto;
+  max-height: 510px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  margin: 14px 0;
+}
+table {
+  width: 100%;
+  border-spacing: 0;
+  font: 14px/1.45 system-ui;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  padding: 10px 12px;
+  min-width: 94px;
+  max-width: 380px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+th {
+  background: #edf1ef;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+td {
+  border-top: 1px solid #e1e9e6;
+}
+tr:nth-child(even) td {
+  background: #f9fbfa;
+}
+#grid td {
+  padding: 5px 7px;
+  min-width: 145px;
+}
+#grid td:last-child {
+  min-width: 184px;
+  width: 184px;
+  white-space: nowrap;
+}
+#grid input,
+#grid select,
+#grid textarea {
+  width: 100%;
+  font-size: 14px;
+  border: 1px solid #dfe6e2;
+  padding: 8px;
+  min-width: 115px;
+}
+#grid textarea {
+  display: block;
+  min-width: 220px;
+}
+#grid button {
+  padding: 6px 9px;
+  margin: 0 2px;
+}
+.pager,
+.hint,
+#status {
+  font-size: 14px;
+}
+.pager {
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+#status {
+  padding: 0 10px;
+  color: var(--accent);
+}
+#status.error {
+  background: #ffe9df;
+  color: #8c3012;
+  padding: 13px;
+  border-radius: 8px;
+}
+#comparison {
+  margin-top: 12px;
+  background: var(--tint);
+  color: var(--ink);
+  padding: 12px 16px;
+  border-radius: 9px;
+}
+#comparison:empty {
+  display: none;
+}
+#filterbar {
+  margin-top: 16px;
+}
+footer {
+  padding: 24px 5px 50px;
+  max-width: 90ch;
+}
+footer p {
+  margin: 6px 0 20px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 670px) {
+  .hero {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+    padding-top: 22px;
+  }
+  section {
+    padding: 14px;
+  }
+  button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .wrap {
+    width: 94%;
+  }
+  #job {
+    font-size: 16px;
+  }
+  header .tools {
+    gap: 5px;
+  }
+  .offline {
+    font-size: 13px;
+  }
+}
+@media print {
+  header,
+  #editor,
+  details,
+  .tools,
+  .offline,
+  .tabs,
+  #status,
+  #filterbar,
+  .pager,
+  footer small {
+    display: none;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+  .wrap {
+    width: 100%;
+  }
+  .hero,
+  section {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+  .scroll {
+    overflow: visible;
+    max-height: none;
+  }
+  th,
+  td {
+    min-width: 0;
+    padding: 4px;
+    font-size: 9pt;
+  }
+  table {
+    table-layout: fixed;
+  }
+  tr {
+    break-inside: avoid;
+  }
+  h3 {
+    break-after: avoid;
+  }
+}
+.experiment {
+  padding: 16px 21px;
+  background: var(--tint);
+  margin: 18px 0;
+  border-radius: 12px;
+}
+.experiment strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 17px;
+}
+.experiment p {
+  max-width: 72ch;
+  margin-top: 6px;
+}
+#tip {
+  color: var(--accent);
+  max-width: 90ch;
+  margin: 12px 0;
+  font-weight: 500;
+}
+#comparison button {
+  margin-top: 8px;
+}
+[aria-invalid="true"] {
+  outline: 2px solid #a0431d;
+}
+@media print {
+  .experiment,
+  #comparison button {
+    display: none;
+  }
+}
+dialog {
+  width: min(94%, 680px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  color: var(--ink);
+}
+dialog::backdrop {
+  background: #112e3988;
+}
+dialog p {
+  margin: 12px 0;
+}
+dialog pre {
+  overflow: auto;
+  background: var(--tint);
+  padding: 12px;
+  tab-size: 12;
+}
+dialog textarea {
+  width: 100%;
+  margin-top: 12px;
+  font: 14px/1.5 monospace;
+  white-space: pre;
+}
+#pasteError {
+  color: #8c3012;
+}
+
+.skip {
+  position: absolute;
+  top: -200px;
+  left: 2vw;
+  background: #fff;
+  color: var(--ink);
+  padding: 10px;
+  z-index: 5;
+}
+.skip:focus {
+  top: 12px;
+}
+.decision {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+  margin: 18px 0;
+  background: var(--tint);
+  padding: 20px;
+  border-radius: 12px;
+}
+.decision h3 {
+  margin: 4px 0;
+  font-size: 19px;
+  letter-spacing: -0.3px;
+}
+.decision p {
+  font-size: 15px;
+  max-width: 76ch;
+  overflow-wrap: anywhere;
+}
+.decision button {
+  flex: none;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+#focusLimit,
+#focusExample,
+#mapHelp,
+#mapError {
+  overflow-wrap: anywhere;
+}
+#results:focus:not(:focus-visible) {
+  outline: 0;
+}
+#report th button {
+  background: transparent;
+  text-align: left;
+  padding: 2px;
+  color: inherit;
+  border: 0;
+  border-bottom: 1px dotted #738780;
+  border-radius: 0;
+  font: inherit;
+  white-space: normal;
+}
+#report th button:hover {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+#report td.numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#report th[aria-sort="ascending"],
+#report th[aria-sort="descending"] {
+  background: var(--tint);
+  color: var(--accent);
+}
+#report table {
+  min-width: 100%;
+  width: auto;
+}
+#report td,
+#report th {
+  min-width: 108px;
+  max-width: 340px;
+}
+#report .pager {
+  gap: 14px;
+}
+#mapError {
+  color: #8c3012;
+}
+#assign {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 10px 20px;
+  align-items: center;
+  margin-top: 20px;
+}
+#assign label {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+#assign span {
+  display: block;
+  color: #52666b;
+  font-size: 13px;
+  font-weight: 400;
+}
+#assign select {
+  width: 100%;
+}
+#view,
+#filter {
+  font-size: 14px;
+}
+#filterbar .tools {
+  max-width: 100%;
+}
+#found {
+  font-variant-numeric: tabular-nums;
+}
+#comparison p {
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+#comparison .tools {
+  margin-top: 5px;
+}
+#comparison .tools button {
+  margin: 0;
+}
+button:disabled {
+  opacity: 1;
+  color: #59656a;
+  background: #f2f5f4;
+  border-color: #e4e9e7;
+}
+@media (max-width: 710px) {
+  .decision {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    padding: 14px;
+  }
+  .decision button {
+    flex: auto;
+  }
+  .decision h3 {
+    overflow-wrap: anywhere;
+  }
+  #mapTitle {
+    font-size: 21px;
+  }
+  #assign {
+    grid-template-columns: 1fr;
+  }
+  #assign span {
+    display: inline;
+    margin-left: 6px;
+  }
+  #assign {
+    gap: 6px;
+  }
+  #assign select {
+    margin-bottom: 10px;
+  }
+  #results h2 {
+    flex-basis: 100%;
+  }
+}
+@media print {
+  .decision button,
+  .skip,
+  #found {
+    display: none;
+  }
+  .decision {
+    display: block;
+    border: 1px solid #ccd;
+    background: white;
+    padding: 8px;
+  }
+  #report table {
+    width: 100%;
+  }
+  #report th,
+  #report td {
+    min-width: 0;
+    max-width: none;
+  }
+}
+</style></head>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--ink)"/><path d="M7 10h10m-5 6h13M7 22h12" stroke="white" stroke-width="3"/><circle cx="23" cy="10" r="2" fill="var(--gold)"/></svg><strong id="brand"></strong></div>
+<div class="tools"><a class="skip" href="#results">Skip to results</a><button id="open">Open JSON</button><button id="save">Save workspace</button><button id="print">Print results</button></div></div></header>
+<main class="wrap">
+<div class="hero"><div><div class="eyebrow" id="category"></div><h1 id="title"></h1><p id="job"></p></div><div class="offline">● &nbsp; Offline · In memory<br><small>Save a copy before closing.</small></div></div>
+<details id="guide"><summary>Worked example &amp; method</summary><div id="help"></div></details>
+<div class="experiment bar"><div><div class="eyebrow">Alternate example</div><strong id="scenarioTitle"></strong><p id="scenarioNote" hidden></p></div><button id="scenario">Compare examples</button></div>
+<section id="editor">
+<div class="bar"><h2>Inputs</h2><div class="tools"><button id="empty">Start blank</button><button id="demo">Restore example</button><button id="undo">Undo</button><button id="redo">Redo</button><button id="run" class="primary">Calculate →</button></div></div>
+<div class="tabs" id="tables" role="group" aria-label="Input tables"></div>
+<p class="hint" id="hint"></p>
+<div id="grid"></div>
+<div class="bar"><button id="add">＋ Add row</button><div class="tools"><button id="paste">Paste cells</button><button id="import">Import CSV</button><button id="map">Match columns</button><button id="template">CSV headers</button></div></div>
+</section>
+<div id="status" role="status" aria-live="polite"></div>
+<section id="results" tabindex="-1">
+<div class="bar"><h2>Results</h2><div class="tools"><button id="pin">Set baseline</button><button id="unpin" hidden>Clear baseline</button><button id="brief">Save text report</button><button id="webReport">Save HTML report</button><button id="download" class="primary">Save results</button></div></div>
+<div class="decision"><div><div class="eyebrow">Decision guide</div><h3 id="focusTitle"></h3><p id="focusGuide"></p></div><button id="focusTable"></button></div>
+<details id="handoffDetails"><summary>Using these results</summary><p class="hint" id="handoff"></p><p id="tip"></p><p id="focusExample"></p><p id="reviewGuide"></p></details><div id="comparison"></div>
+<div class="tabs" id="outputs" role="group" aria-label="Result tables"></div>
+<div class="bar" id="filterbar"><div class="tools"><select id="view" aria-label="Rows to show" hidden><option value="all">Current rows</option><option value="added">Added since baseline</option><option value="removed">Removed since baseline</option><option value="before">Baseline rows</option></select><input id="filter" type="search" placeholder="Find in this table" aria-label="Filter result rows"><small id="found" role="status"></small></div><button id="export">Export matches as CSV</button></div>
+<div id="report"></div>
+</section>
+<footer><strong>Limits</strong><p id="limits"></p><p id="focusLimit"></p><p id="reviewLimit"></p><small>Use JSON to preserve values exactly. CSV protects spreadsheet formula-like text with an apostrophe. Inputs stay on this device unless you share files.</small></footer>
+</main>
+<dialog id="mapping" aria-labelledby="mapTitle">
+<h2 id="mapTitle">Match your columns</h2><p id="mapHelp"></p>
+<label>Separator <select id="delimiter"><option value=",">Comma</option><option value="tab">Tab</option><option value=";">Semicolon</option></select></label>
+<div id="assign"></div><p id="mapCount"></p><p role="alert" id="mapError"></p>
+<div class="bar"><button id="cancelMap">Cancel</button><button id="applyMap" class="primary">Replace table</button></div></dialog>
+<dialog id="sheet" aria-labelledby="pasteTitle">
+<h2 id="pasteTitle">Paste spreadsheet cells</h2>
+<p id="pasteHelp"></p>
+<pre id="pasteHeaders"></pre>
+<label><input id="hasHeader" type="checkbox" checked> First row contains column names</label>
+<textarea id="cells" rows="8" spellcheck="false" aria-label="Tab-separated cells" placeholder="Paste rows copied from a spreadsheet"></textarea>
+<p role="alert" id="pasteError"></p>
+<div class="bar"><button id="cancelPaste">Cancel</button><button class="primary" id="applyPaste">Replace table</button></div>
+</dialog><input id="file" type="file" hidden><script>"use strict";
+const meta={
+  "name": "Uniform Run",
+  "slug": "uniform-run",
+  "job": "Find when the family will run out of clean school or work clothing under its actual wash and return calendar.",
+  "category": "Household logistics",
+  "color": "#116653",
+  "tint": "#e1f3eb",
+  "story": "A parent, Lu, has two matching school shirts for three mornings. Monday’s shirt returns from laundry on Thursday. Wednesday is short by one. Lu wants to test a Tuesday evening wash returning Wednesday against simply having one spare.",
+  "tables": {
+    "garments": "Use a unique kit code including wearer and size, plus a nonnegative whole count clean at the start. All garments begin clean.",
+    "wear": "Each row requests count whole garments from kit on a day in YYYY-MM-DD. Multiple requests on a date add together.",
+    "washes": "Each wash has a unique wash code, kit, evening send and later morning back dates, a positive whole limit and boolean trial. Mark at most one optional wash per kit."
+  },
+  "method": "For each kit, process morning returns, issue clean units, then send worn units up to each evening limit in wash code order. Record unmet demand without inventing worn garments. Replay with one extra starting unit and separately with the trial wash when supplied. Compare first shortage and total missed units.",
+  "handoff": "Use daily to inspect clean, worn and away counts by scenario. Compare options to choose where to test a spare or a different wash. Verify return dates before relying on them.",
+  "limits": "Kits cannot exchange sizes. Each worn unit needs washing before reuse. Separate kit limits must reflect actual shared capacity.",
+  "checks": "Two shirts leave Wednesday short. One spare closes that gap. A Wednesday evening send cannot satisfy that morning’s request.",
+  "pilot": "Run the next school week alongside your calendar. Record unexpected shortages and avoidable extra wash runs.",
+  "review": {
+    "change": "A wash comparison finds garments sent away past the first peak that could return sooner in unused slots on a later wash.",
+    "guide": "Use fasterReturns to see how many units to hold back from holdFrom and send with sendWith. Check the return against peakDay for the chosen calendar.",
+    "test": "Two units sent in Monday’s slow wash can each use a different fast wash slot before the trial peak. Returning Monday’s batch on the peak morning removes both suggestions.",
+    "limit": "Suggestions assume full demand and require setting garments aside. They leave the original dispatch ledger and stock targets unchanged."
+  },
+  "upgrade": {
+    "table": "stockTargets",
+    "title": "Size the starting wardrobe",
+    "guide": "Check minimumClean for the smallest starting count that meets every recorded morning. Compare extraNeeded across the regular and trial calendars, then check peakDay for the first date requiring that many items.",
+    "example": "The regular calendar needs three shirts by June 3. Including the trial wash reduces the starting requirement to two.",
+    "change": "A separate full-demand replay calculates the minimum clean inventory for each kit and wash calendar.",
+    "limit": "The counts assume the entered evening dispatch order and morning returns. They omit unscheduled wear and shared limits across kits."
+  },
+  "tip": "Washes on the same evening take worn garments in wash-code order. Check dispatches before relying on a trial wash to return a spare."
+}
+;
+const scenario={
+  "title": "The extra wash returns late",
+  "note": "Move the trial return to June 4. Both the baseline and the extra wash miss one shirt on June 3, while a spare still covers all mornings.",
+  "input": {
+    "garments": [
+      {
+        "kit": "Lu school M",
+        "clean": 2
+      }
+    ],
+    "wear": [
+      {
+        "kit": "Lu school M",
+        "day": "2026-06-01",
+        "count": 1
+      },
+      {
+        "kit": "Lu school M",
+        "day": "2026-06-02",
+        "count": 1
+      },
+      {
+        "kit": "Lu school M",
+        "day": "2026-06-03",
+        "count": 1
+      }
+    ],
+    "washes": [
+      {
+        "wash": "Monday",
+        "kit": "Lu school M",
+        "send": "2026-06-01",
+        "back": "2026-06-04",
+        "limit": 2,
+        "trial": false
+      },
+      {
+        "wash": "Extra",
+        "kit": "Lu school M",
+        "send": "2026-06-02",
+        "back": "2026-06-04",
+        "limit": 1,
+        "trial": true
+      }
+    ]
+  },
+  "table": "options",
+  "expected": [
+    {
+      "kit": "Lu school M",
+      "scenario": "Baseline",
+      "firstShortage": "2026-06-03",
+      "totalMissed": 1
+    },
+    {
+      "kit": "Lu school M",
+      "scenario": "Spare",
+      "firstShortage": "",
+      "totalMissed": 0
+    },
+    {
+      "kit": "Lu school M",
+      "scenario": "Trial wash",
+      "firstShortage": "2026-06-03",
+      "totalMissed": 1
+    }
+  ]
+}
+;
+const {example,analyze}=(()=>{
+function label(value, field) {
+  ensure(
+    typeof value === "string" && value.trim().length > 0 && value === value.trim() && value.length <= 150,
+    field + " must be a nonblank code up to 150 characters without surrounding spaces",
+  );
+  return value;
+}
+function unique(seen, code, field) {
+  ensure(!seen.has(code), "Duplicate " + field + " " + code);
+  seen.add(code);
+}
+function dateText(day) {
+  const date = new Date(day * 86400000);
+  ensure(
+    date.getUTCFullYear() >= 0 && date.getUTCFullYear() <= 9999,
+    "Computed date is outside the supported calendar",
+  );
+  return date.toISOString().slice(0, 10);
+}
+function dayNumber(text) {
+  ensure(
+    /^\d{4}-\d{2}-\d{2}$/.test(text) &&
+      Number.isFinite(Date.parse(text)) &&
+      new Date(text).toISOString().slice(0, 10) === text,
+    "Use a valid YYYY-MM-DD date, received " + text,
+  );
+  return Date.parse(text) / 86400000;
+}
+function groupBy(input, select) {
+  const groups = new Map();
+  for (const row of input) {
+    const k = select(row);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(row);
+  }
+  return groups;
+}
+function key(...fields) {
+  return JSON.stringify(fields);
+}
+function cmp(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+function whole(value, field, low = 0, high = 1000000) {
+  ensure(
+    Number.isSafeInteger(value) && value >= low && value <= high,
+    field + " must be a whole number from " + low + " to " + high,
+  );
+  return value;
+}
+function indexBy(table, field, maximum = 500, minimum = 1) {
+  rows(table, field, maximum, minimum);
+  const map = new Map();
+  for (const row of table) {
+    const code = label(row[field], field);
+    ensure(!map.has(code), "Duplicate " + field + " " + code);
+    map.set(code, row);
+  }
+  return map;
+}
+function rows(table, name, maximum = 500, minimum = 1) {
+  ensure(
+    Array.isArray(table) && table.length >= minimum && table.length <= maximum,
+    name + " needs " + minimum + " to " + maximum + " rows",
+  );
+}
+function ensure(condition, message) {
+  if (!condition) throw new Error(message);
+}
+const example = {
+  garments: [{ kit: "Lu school M", clean: 2 }],
+  wear: [
+    { kit: "Lu school M", day: "2026-06-01", count: 1 },
+    { kit: "Lu school M", day: "2026-06-02", count: 1 },
+    { kit: "Lu school M", day: "2026-06-03", count: 1 },
+  ],
+  washes: [
+    { wash: "Monday", kit: "Lu school M", send: "2026-06-01", back: "2026-06-04", limit: 2, trial: false },
+    { wash: "Extra", kit: "Lu school M", send: "2026-06-02", back: "2026-06-03", limit: 1, trial: true },
+  ],
+};
+function analyze({ garments, wear, washes }) {
+  const kits = indexBy(garments, "kit", 100);
+  rows(wear, "wear", 3000, 0);
+  indexBy(washes, "wash", 1000, 0);
+  const need = new Map(),
+    trials = new Set(),
+    dates = [];
+  for (const w of wear) {
+    ensure(kits.has(w.kit), "Unknown kit " + w.kit);
+    dates.push(dayNumber(w.day));
+    const id = key(w.kit, w.day);
+    need.set(id, (need.get(id) || 0) + whole(w.count, "count", 1));
+  }
+  for (const w of washes) {
+    ensure(kits.has(w.kit), "Unknown kit " + w.kit);
+    const a = dayNumber(w.send),
+      b = dayNumber(w.back);
+    ensure(a < b, "Return must be later than send for " + w.wash);
+    dates.push(a, b);
+    whole(w.limit, "limit", 1);
+    ensure(typeof w.trial === "boolean", "Mark wash trial true or false");
+    if (w.trial) unique(trials, w.kit, "trial wash for kit");
+  }
+  ensure(dates.length, "Enter at least one wear or wash date");
+  const start = Math.min(...dates),
+    end = Math.max(...dates);
+  ensure((end - start + 1) * kits.size <= 15000, "Shorten the calendar or reduce kits to 15000 kit-days");
+  const outgoing = groupBy(
+    [...washes].sort((a, b) => cmp(a.wash, b.wash)),
+    (w) => key(w.kit, w.send),
+  );
+  const dispatches = [],
+    daily = [],
+    options = [],
+    stockTargets = [],
+    fasterReturns = [];
+  for (const g of garments) {
+    const kit = g.kit;
+    whole(g.clean, "clean");
+    // With all demand met, the dispatches are determined by the calendar alone.
+    for (const trial of trials.has(kit) ? [false, true] : [false]) {
+      let worn = 0,
+        outstanding = 0,
+        minimum = 0,
+        peakDay = "";
+      const returns = new Map(),
+        batches = [];
+      for (let number = start; number <= end; number++) {
+        const day = dateText(number),
+          id = key(kit, day),
+          requested = need.get(id) || 0;
+        outstanding += requested - (returns.get(day) || 0);
+        worn += requested;
+        if (outstanding > minimum) {
+          minimum = outstanding;
+          peakDay = day;
+        }
+        for (const wash of outgoing.get(id) || []) {
+          if (wash.trial && !trial) continue;
+          const sent = Math.min(worn, wash.limit);
+          batches.push({ wash, sent });
+          worn -= sent;
+          returns.set(wash.back, (returns.get(wash.back) || 0) + sent);
+        }
+      }
+      // Pair garments still away at the first peak with unused capacity in
+      // later dispatches that would return in time. Reserve each unit once.
+      const slow = [];
+      let cursor = 0;
+      for (const { wash, sent } of batches) {
+        if (wash.send >= peakDay) break;
+        if (wash.back > peakDay) {
+          if (sent) slow.push({ wash, left: sent });
+          continue;
+        }
+        let spare = wash.limit - sent;
+        while (spare && cursor < slow.length) {
+          const earlier = slow[cursor],
+            units = Math.min(earlier.left, spare);
+          fasterReturns.push({
+            kit,
+            calendar: trial ? "Trial wash" : "Baseline",
+            peakDay,
+            holdFrom: earlier.wash.wash,
+            originalReturn: earlier.wash.back,
+            sendWith: wash.wash,
+            send: wash.send,
+            earlierReturn: wash.back,
+            units,
+          });
+          earlier.left -= units;
+          spare -= units;
+          if (!earlier.left) cursor++;
+        }
+      }
+      stockTargets.push({
+        kit,
+        calendar: trial ? "Trial wash" : "Baseline",
+        startingClean: g.clean,
+        minimumClean: minimum,
+        peakDay,
+        extraNeeded: Math.max(0, minimum - g.clean),
+        surplus: Math.max(0, g.clean - minimum),
+      });
+    }
+    for (const scenario of trials.has(kit) ? ["Baseline", "Spare", "Trial wash"] : ["Baseline", "Spare"]) {
+      let clean = g.clean + Number(scenario === "Spare"),
+        worn = 0,
+        away = 0,
+        totalMissed = 0,
+        firstShortage = "";
+      const incoming = new Map();
+      for (let number = start; number <= end; number++) {
+        const day = dateText(number),
+          id = key(kit, day),
+          returned = incoming.get(day) || 0;
+        clean += returned;
+        away -= returned;
+        const requested = need.get(id) || 0,
+          issued = Math.min(clean, requested),
+          missing = requested - issued;
+        clean -= issued;
+        worn += issued;
+        totalMissed += missing;
+        if (missing && !firstShortage) firstShortage = day;
+        let sent = 0;
+        for (const w of outgoing.get(id) || []) {
+          if (w.trial && scenario !== "Trial wash") continue;
+          const batch = Math.min(w.limit, worn);
+          dispatches.push({ kit, scenario, day, wash: w.wash, limit: w.limit, sent: batch, back: w.back });
+          sent += batch;
+          worn -= batch;
+          away += batch;
+          incoming.set(w.back, (incoming.get(w.back) || 0) + batch);
+        }
+        daily.push({ kit, scenario, day, returned, requested, issued, missing, sent, clean, worn, away });
+      }
+      options.push({ kit, scenario, firstShortage, totalMissed });
+    }
+  }
+  return { options, daily, dispatches, stockTargets, fasterReturns };
+}
+
+return {example,analyze};})();
+const {calculate,validate,columns,checkPrintSize,csv,readTable,convert,serialize,gridText,differences,handoffText,handoffDocument,orderedRows,parseGrid,mapGrid}=(()=>{
+
+const keys = Object.keys;
+function requireValue(ok, msg) {
+  if (!ok) throw new Error(msg);
+}
+function record(row) {
+  return row && typeof row === "object" && !Array.isArray(row);
+}
+function sameShape(row, shape, where) {
+  requireValue(
+    record(row) && keys(row).length === keys(shape).length && keys(shape).every((k) => Object.hasOwn(row, k)),
+    where + " needs exactly " + keys(shape).join(", "),
+  );
+}
+function validate(data) {
+  sameShape(data, example, "Workspace");
+  for (const [table, rows] of Object.entries(data)) {
+    requireValue(
+      Array.isArray(rows) && rows.length <= 20000,
+      table + " must be a table with up to 20,000 rows",
+    );
+    const schema = example[table][0];
+    rows.forEach((row, i) => {
+      const at = table + " row " + (i + 1);
+      sameShape(row, schema, at);
+      for (const [k, v] of Object.entries(row)) {
+        requireValue(
+          typeof v === typeof schema[k] && (typeof v !== "number" || Number.isFinite(v)),
+          at + " · " + k + " must be " + typeof schema[k],
+        );
+        if (typeof v === "string")
+          requireValue(v.length <= 20000, at + " · " + k + " is over 20,000 characters");
+      }
+    });
+  }
+  return data;
+}
+function calculate(data) {
+  return checkResult(analyze(validate(data)));
+}
+function checkResult(result) {
+  requireValue(record(result) && keys(result).length, "No output tables");
+  // Bound expansion before comparisons and exports stringify a result.
+  // Include indentation and quoting. Repeated values are charged each time.
+  let room = 64000000;
+  const bound = () =>
+    requireValue(room >= 0, "Result too large to export. Split this case and calculate a smaller group.");
+  const fieldLength = new Map(),
+    lengths = new Map();
+  function textSize(s) {
+    // Avoid allocating an escaped copy of a value larger than the budget.
+    requireValue(s.length <= 8000000, "Result too large to export. Shorten labels or split this case.");
+    if (s.length < 64 && !/[\x00-\x1f"\\\uD800-\uDFFF]/.test(s)) return s.length + 2;
+    if (lengths.has(s)) return lengths.get(s);
+    const length = JSON.stringify(s).length;
+    if (lengths.size < 4096) lengths.set(s, length);
+    return length;
+  }
+  for (const [name, rows] of Object.entries(result)) {
+    room -= textSize(name) + 16;
+    bound();
+    requireValue(Array.isArray(rows), name + " must be a table");
+    for (const row of rows) {
+      requireValue(record(row), name + " contains a non-finite or unsupported result");
+      room -= 16;
+      for (const field of keys(row)) {
+        if (!fieldLength.has(field)) fieldLength.set(field, textSize(field) + 10);
+        room -= fieldLength.get(field);
+        const value = row[field];
+        if (typeof value === "string") room -= textSize(value);
+        else {
+          requireValue(
+            typeof value === "boolean" || Number.isFinite(value),
+            name + " contains a non-finite or unsupported result",
+          );
+          room -= String(value).length;
+        }
+      }
+      bound();
+    }
+  }
+  return result;
+}
+function columns(rows) {
+  const headers = new Set();
+  for (const row of rows) for (const field of keys(row)) headers.add(field);
+  return [...headers];
+}
+// Printing uses live table cells. Reject a large document as a whole so no rows silently disappear.
+function checkPrintSize(results) {
+  let rows = 0,
+    cells = 0,
+    chars = 0;
+  const message =
+    "This report is too large for direct printing. Use Save HTML report, JSON or CSV, or print a smaller case.";
+  for (const table of Object.values(results)) {
+    rows += table.length;
+    requireValue(rows <= 10000, message);
+    cells += table.length * columns(table).length;
+    requireValue(cells <= 60000, message);
+    for (const row of table) {
+      for (const v of Object.values(row)) if (typeof v === "string") chars += v.length;
+      requireValue(chars <= 4000000, message);
+    }
+  }
+  return rows;
+}
+function convert(value, model) {
+  if (typeof model === "string") return value;
+  let s = value.trim();
+  if (typeof model === "boolean") {
+    requireValue(/^(true|false)$/i.test(s), "Expected true or false");
+    return s.toLowerCase() === "true";
+  }
+  requireValue(
+    /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(s) && Number.isFinite(+s),
+    "Expected a finite decimal number",
+  );
+  return +s;
+}
+// Strict CSV reader. Preserve leading zeroes in text and quoted line breaks.
+function parseGrid(text, delimiter = ",") {
+  requireValue([",", "\t", ";"].includes(delimiter), "Choose a comma, semicolon or tab separator.");
+  let rows = [],
+    row = [],
+    cell = "",
+    inside = false,
+    closed = false;
+  text = text.replace(/^\uFEFF/, "");
+  for (let i = 0; i < text.length; i++) {
+    let c = text[i];
+    if (inside) {
+      if (c !== '"') cell += c;
+      else if (text[i + 1] === '"') {
+        cell += '"';
+        i++;
+      } else {
+        inside = false;
+        closed = true;
+      }
+    } else if (c === delimiter || c === "\r" || c === "\n") {
+      requireValue(row.length < 500, "Use 500 columns or fewer.");
+      row.push(cell);
+      cell = "";
+      closed = false;
+      if (c !== delimiter) {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        requireValue(rows.length <= 20000, "At most 20,000 data rows per table.");
+        rows.push(row);
+        row = [];
+      }
+    } else if (c === '"' && !cell && !closed) inside = true;
+    else {
+      requireValue(!closed && c !== '"', "Unexpected character near CSV offset " + i);
+      cell += c;
+    }
+  }
+  requireValue(!inside, "Unclosed quoted CSV field");
+  if (row.length || cell || closed) rows.push([...row, cell]);
+  requireValue(rows.length <= 20001, "At most 20,000 data rows per table.");
+  const names = rows.shift() || [];
+  requireValue(names.length <= 500, "Use 500 columns or fewer.");
+  rows.forEach((r, i) =>
+    requireValue(r.length === names.length, "Wrong cell count on CSV record " + (i + 2)),
+  );
+  return { names, rows };
+}
+function readTable(text, table, delimiter = ",") {
+  const { names, rows } = parseGrid(text, delimiter);
+  requireValue(Object.hasOwn(example, table), "Unknown input table");
+  const model = example[table][0];
+  requireValue(
+    names.length === keys(model).length && keys(model).every((k) => names.includes(k)),
+    "Expected headers " + keys(model).join(", "),
+  );
+  return mapGrid(
+    { names, rows },
+    table,
+    keys(model).map((k) => names.indexOf(k)),
+  );
+}
+// Bind columns by index. Two identically named source columns can be distinguished.
+function mapGrid({ names, rows }, table, indices) {
+  requireValue(Object.hasOwn(example, table), "Unknown input table");
+  const model = example[table][0],
+    fields = keys(model);
+  requireValue(
+    indices.length === fields.length &&
+      indices.every((j) => Number.isInteger(j) && j >= 0 && j < names.length),
+    "Choose a source column for each field.",
+  );
+  requireValue(new Set(indices).size === indices.length, "Use each source column only once.");
+  return rows.map((r, i) => {
+    return Object.fromEntries(
+      fields.map((k, j) => {
+        try {
+          requireValue(r[indices[j]].length <= 20000, "Over 20,000 characters");
+          return [k, convert(r[indices[j]], model[k])];
+        } catch (e) {
+          throw new Error("CSV record " + (i + 2) + ", " + k + " · " + e.message);
+        }
+      }),
+    );
+  });
+}
+function csv(rows, names = columns(rows), safe = true) {
+  function quote(x) {
+    let s = String(x ?? "");
+    if (safe && typeof x === "string" && /^(?:\s*[=+\-@＝＋－＠]|[\r\n\t])/.test(s)) s = "'" + s;
+    return '"' + s.replaceAll('"', '""') + '"';
+  }
+  return (
+    [names, ...rows.map((r) => names.map((k) => r[k]))].map((r) => r.map(quote).join(",")).join("\r\n") +
+    "\r\n"
+  );
+}
+
+// Workspace JSON has one consistent byte limit for browser and command line.
+// Try a compact representation when indentation alone would overflow it.
+function checkSize(text) {
+  requireValue(
+    new TextEncoder().encode(text).byteLength <= 8000000,
+    "The workspace exceeds 8 MB. Reduce the input and try again.",
+  );
+  return text;
+}
+function serialize(data) {
+  validate(data);
+  let text = JSON.stringify(data, null, 2) + "\n";
+  if (new TextEncoder().encode(text).byteLength > 8000000) text = JSON.stringify(data) + "\n";
+  return checkSize(text);
+}
+// Output rows are flat. Ignore key order, preserve types, multiplicity and original row order.
+function differences(before, after) {
+  const result = Object.create(null);
+  const encode = (r) => JSON.stringify(r, keys(r).sort());
+  for (const name of new Set([...keys(before), ...keys(after)])) {
+    const old = before[name] || [],
+      current = after[name] || [];
+    const counts = new Map(),
+      added = [],
+      removed = [];
+    const a = old.map(encode),
+      b = current.map(encode);
+    for (const key of a) counts.set(key, (counts.get(key) || 0) + 1);
+    for (let i = 0; i < b.length; i++) {
+      let key = b[i];
+      if (counts.get(key)) counts.set(key, counts.get(key) - 1);
+      else added.push(current[i]);
+    }
+    for (let i = 0; i < a.length; i++) {
+      let key = a[i];
+      if (counts.get(key)) {
+        removed.push(old[i]);
+        counts.set(key, counts.get(key) - 1);
+      }
+    }
+    const reordered = !added.length && !removed.length && a.some((k, i) => k !== b[i]);
+    const state = !Object.hasOwn(before, name)
+      ? "new table"
+      : !Object.hasOwn(after, name)
+        ? "removed table"
+        : reordered
+          ? "reordered"
+          : added.length || removed.length
+            ? "edited"
+            : "unchanged";
+    result[name] = { state, added, removed };
+  }
+  return result;
+}
+function handoffText(meta, results) {
+  const lines = [meta.name, meta.job, "", meta.handoff, "", meta.tip, ""];
+  if (meta.upgrade) lines.push(meta.upgrade.title, meta.upgrade.guide, "");
+  if (meta.review) lines.push(meta.review.guide, "");
+  lines.push("Limits", meta.limits, meta.upgrade?.limit || "", meta.review?.limit || "", "");
+  for (let [name, rows] of Object.entries(results)) {
+    lines.push(name + " · " + rows.length + " rows", "-".repeat(34));
+    for (let [n, row] of rows.entries()) {
+      lines.push(
+        String(n + 1) +
+          ". " +
+          Object.entries(row)
+            .map(([field, value]) => field + " = " + JSON.stringify(value))
+            .join("   "),
+      );
+    }
+    lines.push("");
+  }
+  return lines.join("\n");
+}
+
+function gridText(text, table, headers = true) {
+  requireValue(text.trim().length > 0, "Paste one or more rows.");
+  const names = keys(example[table][0]);
+  const tab = "\t";
+  if (!headers) text = names.join(tab) + "\n" + text;
+  return readTable(checkSize(text), table, tab);
+}
+
+// Render a result-only document. No scripts, network, attached workspace or active links.
+function handoffDocument(meta, results) {
+  const escape = (value) =>
+    String(value ?? "").replace(
+      /[&<>"']/g,
+      (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch],
+    );
+  const count = Object.values(results).reduce((n, rows) => n + rows.length, 0);
+  requireValue(count <= 50000, "For more than 50,000 result rows, use JSON or CSV.");
+  const heading = (s) =>
+    escape(s)
+      .replace(/([a-z])([A-Z])/g, "$1 $2")
+      .replace(/^./, (s) => s.toUpperCase());
+  let length = 0;
+  const tables = Object.entries(results).map(([name, rows], i) => {
+    const fields = columns(rows);
+    const head = fields.map((k) => "<th scope=col>" + heading(k) + "</th>").join("");
+    const body = rows
+      .map((r) => {
+        const row = "<tr>" + fields.map((k) => "<td>" + escape(r[k]) + "</td>").join("") + "</tr>";
+        length += row.length;
+        requireValue(
+          length <= 24000000,
+          "This HTML report is too large. Export individual tables or use JSON.",
+        );
+        return row;
+      })
+      .join("\n");
+    return (
+      '<section id="t' +
+      i +
+      '"><h2>' +
+      heading(name) +
+      " <small> · " +
+      rows.length +
+      "</small></h2>" +
+      (rows.length
+        ? "<div><table><thead><tr>" + head + "</tr></thead><tbody>" + body + "</tbody></table></div>"
+        : "<p>No rows.</p>") +
+      "</section>"
+    );
+  });
+  const links = keys(results)
+    .map((name, i) => '<a href="#t' + i + '">' + heading(name) + "</a>")
+    .join(" ");
+  return [
+    '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
+    "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'\">",
+    "<title>" + escape(meta.name) + " · Results</title>",
+    "<style>body{margin:4vw auto;max-width:1080px;padding:0 4vw;color:#14323a;font:16px/1.5 system-ui,sans-serif}h1{font:42px Georgia}h2{font-size:21px;margin:26px 0 10px}p{max-width:80ch}a{display:inline-block;margin:4px 12px 4px 0;color:#155f59}div{overflow:auto}table{border-collapse:collapse;font:14px/1.4 system-ui;width:100%}td,th{border:1px solid #cad7d6;text-align:left;padding:9px;white-space:pre-wrap;overflow-wrap:anywhere;min-width:76px}th{background:#e6eeed}small{color:#4d6265;font-weight:400}section{border-top:1px solid #cedbd9;margin:26px 0}@media print{body{margin:0;padding:0}div{overflow:visible}table{table-layout:fixed;font-size:8pt}th,td{padding:3px;min-width:0}tr{break-inside:avoid}h2{break-after:avoid}nav{display:none}}</style>",
+    "<body><small>OFFLINE REPORT · " +
+      count +
+      " RESULT ROWS</small><h1>" +
+      escape(meta.name) +
+      "</h1><p>" +
+      escape(meta.job) +
+      "</p>",
+    "<p>" + escape(meta.handoff) + "</p><p>" + escape(meta.tip) + "</p>",
+    meta.upgrade
+      ? "<h2>" + escape(meta.upgrade.title) + "</h2><p>" + escape(meta.upgrade.guide) + "</p>"
+      : "",
+    meta.review ? "<p>" + escape(meta.review.guide) + "</p>" : "",
+    '<nav aria-label="Results">' + links + "</nav>",
+    ...tables,
+    "<section><h2>Limits</h2><p>" +
+      escape(meta.limits) +
+      "</p><p>" +
+      escape(meta.upgrade?.limit) +
+      (meta.review ? "</p><p>" + escape(meta.review.limit) : "") +
+      "</p><small>Review before sharing. Results may include private values.</small></section></body></html>",
+  ].join("\n");
+}
+function orderedRows(rows, column, descending = false) {
+  if (!column) return rows;
+  return rows.slice().sort((a, b) => {
+    const x = a[column],
+      y = b[column];
+    if (x === undefined || y === undefined) return Number(x === undefined) - Number(y === undefined);
+    const sign = descending ? -1 : 1;
+    if (typeof x === typeof y) return sign * (x < y ? -1 : x > y ? 1 : 0);
+    return sign * (typeof x < typeof y ? -1 : 1);
+  });
+}
+
+return {calculate,validate,columns,checkPrintSize,csv,readTable,convert,serialize,gridText,differences,handoffText,handoffDocument,orderedRows,parseGrid,mapGrid};})();
+const get = (id) => document.getElementById(id);
+function el(tag, text) {
+  const n = document.createElement(tag);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+function button(text, fn) {
+  let n = el("button", text);
+  n.onclick = fn;
+  return n;
+}
+const names = Object.keys,
+  clone = structuredClone;
+const pretty = (s) =>
+  s
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .replace(/_/g, " ")
+    .replace(/^./, (s) => s.toUpperCase());
+let data = clone(example),
+  active = names(data)[0],
+  output,
+  chosen,
+  baseline,
+  historyStack = [],
+  redoStack = [],
+  orderBy = "",
+  downward = false,
+  draft = false,
+  inPage = 0,
+  outPage = 0,
+  comparisonData,
+  dirty = false;
+const size = 40;
+function status(text, error = false) {
+  get("status").className = error ? "error" : "";
+  get("status").textContent = text;
+}
+function saveAs(filename, body, type = "application/json") {
+  const a = el("a");
+  a.href = URL.createObjectURL(new Blob([body], { type }));
+  a.download = meta.slug + "-" + filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+}
+function remember() {
+  redoStack = [];
+  get("redo").disabled = true;
+  historyStack.push(clone(data));
+  if (historyStack.length > 12) historyStack.shift();
+  get("undo").disabled = false;
+}
+function changed() {
+  dirty = true;
+  get("scenarioNote").hidden = true;
+  draft = true;
+  get("results").hidden = true;
+  status("Inputs changed. Calculate to refresh the results.");
+}
+function replace(next, record = true) {
+  if (record) remember();
+  data = next;
+  inPage = 0;
+  changed();
+  edit();
+  get("undo").disabled = !historyStack.length;
+}
+function tabs(id, obj, current, fn) {
+  let nav = get(id);
+  nav.replaceChildren();
+  for (let k of names(obj)) {
+    let b = button(pretty(k) + "  ·  " + obj[k].length, () => fn(k));
+    b.setAttribute("aria-pressed", k === current);
+    nav.append(b);
+  }
+}
+function draw(parent, rows, cols, page, onPage, editable = false) {
+  parent.replaceChildren();
+  if (!rows.length) {
+    parent.append(el("p", "No rows to display."));
+    return;
+  }
+  let frame = el("div"),
+    table = el("table"),
+    tr = el("tr");
+  frame.className = "scroll";
+  frame.tabIndex = 0;
+  for (let k of cols) {
+    const th = el("th");
+    th.scope = "col";
+    if (!editable && onPage) {
+      const on = orderBy === k;
+      const sort = button(pretty(k) + (on ? (downward ? " ↓" : " ↑") : ""), () => {
+        if (orderBy !== k) {
+          orderBy = k;
+          downward = false;
+        } else if (!downward) downward = true;
+        else {
+          orderBy = "";
+          downward = false;
+        }
+        outPage = 0;
+        show();
+        const headers = [...get("report").querySelectorAll("th button")];
+        headers[cols.indexOf(k)]?.focus();
+      });
+      sort.title = on ? (downward ? "Restore original order" : "Sort descending") : "Sort ascending";
+      th.setAttribute("aria-sort", on ? (downward ? "descending" : "ascending") : "none");
+      th.append(sort);
+    } else th.textContent = pretty(k);
+    tr.append(th);
+  }
+  if (editable) tr.append(el("th", "Actions"));
+  table.setAttribute("aria-label", pretty(editable ? active : chosen) + (editable ? " input" : " results"));
+  table.createTHead().append(tr);
+  let body = table.createTBody(),
+    start = onPage ? page * size : 0,
+    end = onPage ? Math.min(rows.length, start + size) : rows.length;
+  for (let i = start; i < end; i++) {
+    let row = rows[i],
+      line = el("tr");
+    for (let k of cols) {
+      let td = el("td");
+      if (!editable) {
+        td.textContent = row[k] ?? "";
+        if (typeof row[k] === "number") td.className = "numeric";
+      } else {
+        const model = example[active][0][k],
+          v = row[k],
+          boolean = typeof model === "boolean";
+        let input = el(
+          boolean
+            ? "select"
+            : typeof model === "string" && (String(v).length > 45 || String(v).includes("\n"))
+              ? "textarea"
+              : "input",
+        );
+        if (boolean) for (let b of ["true", "false"]) input.append(el("option", b));
+        if (typeof model === "number") input.inputMode = "decimal";
+        input.value = String(v);
+        if (typeof v !== typeof model) input.setAttribute("aria-invalid", "true");
+        input.setAttribute("aria-label", pretty(active) + " row " + (i + 1) + " " + pretty(k));
+        let noted = false;
+        input.onfocus = () => {
+          noted = false;
+        };
+        input.oninput = () => {
+          if (!noted) {
+            remember();
+            noted = true;
+          }
+          try {
+            row[k] = convert(input.value, model);
+            input.removeAttribute("aria-invalid");
+          } catch {
+            row[k] = input.value;
+            input.setAttribute("aria-invalid", "true");
+          }
+          changed();
+        };
+        td.append(input);
+      }
+      line.append(td);
+    }
+    if (editable) {
+      let td = el("td");
+      const move = (position) => {
+        if (position < 0 || position >= rows.length) return;
+        remember();
+        rows.splice(i, 1);
+        rows.splice(position, 0, row);
+        inPage = Math.floor(position / size);
+        changed();
+        edit();
+        const direction = position < i ? "up" : "down";
+        const control = get("grid").querySelector(
+          '[aria-label="Move ' + direction + " row " + (position + 1) + '"]',
+        );
+        if (control && !control.disabled) control.focus();
+        else
+          get("grid")
+            .querySelectorAll("tbody tr")
+            [position % size]?.querySelector("input,textarea,select")
+            ?.focus();
+      };
+      const up = button("↑", () => move(i - 1)),
+        down = button("↓", () => move(i + 1));
+      up.disabled = i === 0;
+      down.disabled = i === rows.length - 1;
+      let copy = button("⧉", () => {
+        if (rows.length >= 20000) {
+          status("A table can have at most 20,000 rows.", true);
+          return;
+        }
+        remember();
+        rows.splice(i + 1, 0, clone(row));
+        inPage = Math.floor((i + 1) / size);
+        changed();
+        edit();
+      });
+      let drop = button("×", () => {
+        remember();
+        rows.splice(i, 1);
+        changed();
+        edit();
+      });
+      for (let [b, name] of [
+        [up, "Move up"],
+        [down, "Move down"],
+        [copy, "Duplicate"],
+        [drop, "Remove"],
+      ]) {
+        b.title = name + " row " + (i + 1);
+        b.setAttribute("aria-label", b.title);
+        td.append(b);
+      }
+      line.append(td);
+    }
+    body.append(line);
+  }
+  frame.append(table);
+  parent.append(frame);
+  if (onPage && rows.length > size) {
+    let p = el("div"),
+      prev = button("Previous", () => onPage(page - 1)),
+      next = button("Next", () => onPage(page + 1));
+    prev.disabled = page === 0;
+    next.disabled = end >= rows.length;
+    p.className = "pager";
+    p.append(prev, el("span", start + 1 + "–" + end + " of " + rows.length), next);
+    parent.append(p);
+  }
+}
+function edit() {
+  tabs("tables", data, active, (k) => {
+    active = k;
+    inPage = 0;
+    edit();
+  });
+  get("hint").textContent = meta.tables[active];
+  inPage = Math.max(0, Math.min(inPage, Math.ceil(data[active].length / size) - 1));
+  draw(
+    get("grid"),
+    data[active],
+    names(example[active][0]),
+    inPage,
+    (p) => {
+      inPage = p;
+      edit();
+    },
+    true,
+  );
+}
+function standardView() {
+  orderBy = "";
+  downward = false;
+  outPage = 0;
+  get("filter").value = "";
+  get("view").value = "all";
+}
+function sourceRows() {
+  const view = get("view").value;
+  if (!baseline || view === "all") return output[chosen] || [];
+  if (view === "before") return baseline[chosen] || [];
+  return comparisonData?.[chosen]?.[view] || [];
+}
+function filtered() {
+  const term = get("filter").value.trim().toLowerCase(),
+    rows = sourceRows();
+  return orderedRows(
+    term ? rows.filter((r) => Object.values(r).some((v) => String(v).toLowerCase().includes(term))) : rows,
+    orderBy,
+    downward,
+  );
+}
+function pickOutput(k) {
+  chosen = k;
+  standardView();
+  if (!Object.hasOwn(output, k) && baseline) get("view").value = "removed";
+  show();
+}
+function show() {
+  const view = get("view");
+  view.hidden = !baseline;
+  if (!baseline) view.value = "all";
+  if (baseline && !comparisonData) comparisonData = differences(baseline, output);
+  const available = { ...output };
+  if (baseline) for (let k of names(baseline)) if (!Object.hasOwn(available, k)) available[k] = [];
+  if (!Object.hasOwn(available, chosen)) chosen = names(output)[0];
+  tabs("outputs", available, chosen, pickOutput);
+  const feature = meta.upgrade,
+    exists = Object.hasOwn(available, feature.table);
+  get("focusTable").disabled = !exists;
+  get("focusTable").textContent = exists
+    ? "View " + pretty(feature.table) + " · " + available[feature.table].length
+    : "Unavailable for this case";
+  const rows = filtered(),
+    all = sourceRows();
+  outPage = Math.max(0, Math.min(outPage, Math.ceil(rows.length / size) - 1));
+  draw(get("report"), rows, columns(all), outPage, (p) => {
+    outPage = p;
+    show();
+  });
+  get("found").textContent = rows.length + " of " + all.length + (all.length === 1 ? " row" : " rows");
+  get("export").disabled = !rows.length;
+  let comparison = get("comparison");
+  comparison.replaceChildren();
+  get("unpin").hidden = !baseline;
+  if (baseline) {
+    const changes = comparisonData[chosen],
+      { added, removed } = changes;
+    comparison.append(
+      el("strong", "Compared with baseline · " + pretty(chosen)),
+      el(
+        "p",
+        added.length +
+          " new rows · " +
+          removed.length +
+          " removed rows · " +
+          changes.state +
+          ". Edits count as a removal and an addition.",
+      ),
+    );
+    const impacted = Object.entries(comparisonData).filter(([k, v]) => v.state !== "unchanged");
+    if (impacted.length) {
+      comparison.append(
+        el("p", "Changed tables · " + impacted.map(([k, v]) => pretty(k) + " (" + v.state + ")").join(", ")),
+      );
+      comparison.append(
+        button("Save all differences", () =>
+          saveAs("comparison.json", JSON.stringify(comparisonData, null, 2)),
+        ),
+      );
+    }
+  }
+}
+function run() {
+  try {
+    output = calculate(data);
+    comparisonData = null;
+    chosen = names(output).find((k) => output[k].length) || names(output)[0];
+    standardView();
+    get("results").hidden = false;
+    draft = false;
+    show();
+    status(
+      "Calculated " + names(output).length + " result tables. Review the assumptions before using them.",
+    );
+  } catch (e) {
+    draft = true;
+    get("results").hidden = true;
+    status(e.message, true);
+  }
+}
+function openFile(kind, match = false) {
+  const picker = get("file"),
+    table = active;
+  picker.value = "";
+  picker.accept = match ? ".csv,.tsv,.txt" : "." + kind;
+  picker.onchange = async () => {
+    try {
+      let file = picker.files[0];
+      if (!file) return;
+      if (file.size > 8000000) throw Error("Choose a file up to 8 MB.");
+      let text = new TextDecoder("utf-8", { fatal: true }).decode(await file.arrayBuffer());
+      if (match) {
+        openMapping(text, table, file.name.toLowerCase().endsWith(".tsv"));
+        return;
+      }
+      let next = kind === "json" ? JSON.parse(text) : { ...data, [table]: readTable(text, table) };
+      serialize(next);
+      replace(next);
+      run();
+    } catch (e) {
+      status("Import failed · " + e.message, true);
+    }
+  };
+  picker.click();
+}
+get("open").onclick = () => openFile("json");
+get("import").onclick = () => openFile("csv");
+get("save").onclick = () => {
+  try {
+    saveAs("workspace.json", serialize(data));
+    dirty = false;
+  } catch (e) {
+    status(e.message, true);
+  }
+};
+get("download").onclick = () => saveAs("results.json", JSON.stringify(output, null, 2));
+get("export").onclick = () =>
+  saveAs(
+    chosen + (get("view").value === "all" ? "" : "-" + get("view").value) + ".csv",
+    csv(filtered(), columns(sourceRows())),
+    "text/csv",
+  );
+get("template").onclick = () => saveAs(active + ".csv", csv([], names(example[active][0])), "text/csv");
+get("add").onclick = () => {
+  if (data[active].length >= 20000) {
+    status("A table can have at most 20,000 rows.", true);
+    return;
+  }
+  remember();
+  let rows = data[active];
+  rows.push(
+    Object.fromEntries(
+      Object.entries(example[active][0]).map(([k, v]) => [
+        k,
+        typeof v === "boolean" ? false : typeof v === "number" ? 0 : "",
+      ]),
+    ),
+  );
+  inPage = Math.floor((rows.length - 1) / size);
+  changed();
+  edit();
+  get("grid").querySelector("tbody tr:last-child :is(input,select,textarea)")?.focus();
+};
+get("scenarioTitle").textContent = scenario.title;
+for (const field of ["title", "guide", "limit", "example"])
+  get("focus" + pretty(field)).textContent = meta.upgrade[field];
+get("focusTable").onclick = () => {
+  pickOutput(meta.upgrade.table);
+  get("outputs").scrollIntoView({ block: "start" });
+  get("outputs").querySelector("[aria-pressed=true]")?.focus({ preventScroll: true });
+};
+get("webReport").onclick = () => {
+  try {
+    saveAs("report.html", handoffDocument(meta, output), "text/html;charset=utf-8");
+  } catch (e) {
+    status(e.message, true);
+  }
+};
+get("view").onchange = () => {
+  outPage = 0;
+  get("filter").value = "";
+  orderBy = "";
+  show();
+};
+get("tip").textContent = meta.tip;
+get("reviewGuide").textContent = meta.review.guide;
+get("reviewLimit").textContent = meta.review.limit;
+get("scenarioNote").textContent = scenario.note;
+get("brief").onclick = () => saveAs("report.txt", handoffText(meta, output), "text/plain;charset=utf-8");
+get("empty").onclick = () => {
+  replace(Object.fromEntries(names(example).map((k) => [k, []])));
+  baseline = null;
+  comparisonData = null;
+  status(
+    "Blank workspace. Choose each input tab to import a CSV or add rows. Undo restores the previous case.",
+  );
+};
+get("scenario").onclick = () => {
+  baseline = calculate(clone(example));
+  active =
+    names(example).find((k) => JSON.stringify(example[k]) !== JSON.stringify(scenario.input[k])) ||
+    names(example)[0];
+  replace(clone(scenario.input));
+  run();
+  if (!draft) {
+    chosen = scenario.table;
+    get("scenarioNote").hidden = false;
+    show();
+    status("The original example is the baseline. Undo returns to your previous workspace.");
+  }
+};
+get("demo").onclick = () => {
+  baseline = null;
+  active = names(example)[0];
+  replace(clone(example));
+  run();
+};
+get("undo").onclick = () => {
+  if (historyStack.length) {
+    redoStack.push(clone(data));
+    get("redo").disabled = false;
+    replace(historyStack.pop(), false);
+    run();
+  }
+};
+get("redo").disabled = true;
+get("redo").onclick = () => {
+  if (!redoStack.length) return;
+  historyStack.push(clone(data));
+  replace(redoStack.pop(), false);
+  get("redo").disabled = !redoStack.length;
+  run();
+};
+get("run").onclick = () => {
+  run();
+  (draft ? get("status") : get("results")).scrollIntoView({ block: "start" });
+};
+get("pin").onclick = () => {
+  comparisonData = null;
+  baseline = clone(output);
+  standardView();
+  show();
+};
+get("unpin").onclick = () => {
+  comparisonData = null;
+  baseline = null;
+  standardView();
+  show();
+};
+get("filter").oninput = () => {
+  outPage = 0;
+  show();
+};
+get("print").onclick = () => {
+  if (draft) run();
+  if (draft) return;
+  try {
+    checkPrintSize(output);
+    window.print();
+  } catch (e) {
+    status(e.message, true);
+    get("status").scrollIntoView({ block: "center" });
+  }
+};
+window.onbeforeprint = () => {
+  if (draft) return;
+  let panel = get("report");
+  panel.replaceChildren();
+  try {
+    checkPrintSize(output);
+  } catch (e) {
+    panel.append(el("p", e.message));
+    return;
+  }
+  for (let [k, rows] of Object.entries(output)) {
+    let slot = el("div");
+    panel.append(el("h3", pretty(k)), slot);
+    draw(slot, rows, columns(rows), 0, null);
+    slot.querySelector("table")?.setAttribute("aria-label", pretty(k) + " results");
+  }
+};
+window.onafterprint = () => {
+  if (!draft) show();
+};
+window.onbeforeunload = (e) => {
+  if (dirty) {
+    e.preventDefault();
+    e.returnValue = true;
+  }
+};
+document.title = meta.name;
+get("brand").textContent = meta.name;
+get("title").textContent = meta.name;
+document.documentElement.style.setProperty("--accent", meta.color);
+document.documentElement.style.setProperty("--tint", meta.tint);
+for (let k of ["job", "category", "handoff", "limits"]) get(k).textContent = meta[k];
+for (let k of ["story", "method", "checks"]) get("help").append(el("p", meta[k]));
+get("undo").disabled = true;
+edit();
+run();
+get("paste").onclick = () => {
+  get("pasteHelp").textContent =
+    "Replace " +
+    pretty(active) +
+    " using tab-separated cells. Include the headers shown below, or uncheck the box and use this exact order.";
+  get("pasteHeaders").textContent = names(example[active][0]).join("\t");
+  get("pasteError").textContent = "";
+  get("hasHeader").checked = true;
+  get("sheet").showModal();
+  get("cells").focus();
+};
+get("sheet").onclose = () => {
+  get("cells").value = "";
+};
+get("cancelPaste").onclick = () => get("sheet").close();
+get("applyPaste").onclick = () => {
+  try {
+    const rows = gridText(get("cells").value, active, get("hasHeader").checked);
+    if (!rows.length) throw Error("No records below the header.");
+    const next = { ...data, [active]: rows };
+    serialize(next);
+    get("sheet").close();
+    replace(next);
+    run();
+  } catch (e) {
+    get("pasteError").textContent = e.message;
+  }
+};
+
+get("map").onclick = () => openFile("csv", true);
+get("cancelMap").onclick = () => get("mapping").close();
+function openMapping(text, table, isTab) {
+  const dialog = get("mapping"),
+    delimiter = get("delimiter"),
+    target = get("assign"),
+    error = get("mapError"),
+    apply = get("applyMap");
+  const fields = names(example[table][0]);
+  get("mapHelp").textContent =
+    "Choose one input column for each field in " +
+    pretty(table) +
+    ". Unused columns will be ignored. Nothing changes until you replace the table.";
+  let parsed = null,
+    selectors = [];
+  delimiter.value = isTab ? "tab" : ",";
+  const refresh = () => {
+    target.replaceChildren();
+    selectors = [];
+    error.textContent = "";
+    apply.disabled = true;
+    get("mapCount").textContent = "";
+    try {
+      parsed = parseGrid(text, delimiter.value === "tab" ? "\t" : delimiter.value);
+      if (!parsed.rows.length) throw Error("No records below the header.");
+      if (parsed.names.length < fields.length)
+        throw Error("Too few columns for this table. Check the separator.");
+      get("mapCount").textContent =
+        parsed.rows.length +
+        " rows · " +
+        parsed.names.length +
+        " source columns · " +
+        (parsed.names.length - fields.length) +
+        " will be ignored";
+      for (const field of fields) {
+        const id = "mapping-" + field,
+          label = el("label", pretty(field)),
+          select = el("select");
+        select.id = id;
+        label.htmlFor = id;
+        const help = el("span");
+        label.append(help);
+        const placeholder = el("option", "Choose a column");
+        placeholder.value = "";
+        select.append(placeholder);
+        const normalize = (s) => s.toLowerCase().replace(/[\s_-]+/g, "");
+        const matches = [];
+        parsed.names.forEach((v, i) => {
+          const opt = el("option", i + 1 + " · " + (v.slice(0, 90) || "Untitled"));
+          opt.value = String(i);
+          select.append(opt);
+          if (normalize(v) === normalize(field)) matches.push(i);
+        });
+        if (matches.length === 1) select.value = String(matches[0]);
+        select.onchange = () => {
+          help.textContent =
+            typeof example[table][0][field] +
+            (select.value !== ""
+              ? " · " + (parsed.rows[0][Number(select.value)].slice(0, 90) || "(empty)")
+              : "");
+          error.textContent = "";
+        };
+        select.onchange();
+        selectors.push(select);
+        target.append(label, select);
+      }
+      apply.disabled = false;
+    } catch (e) {
+      error.textContent = e.message;
+    }
+  };
+  delimiter.onchange = refresh;
+  apply.onclick = () => {
+    try {
+      const rows = mapGrid(
+        parsed,
+        table,
+        selectors.map((s) => (s.value === "" ? -1 : Number(s.value))),
+      );
+      const next = { ...data, [table]: rows };
+      validate(next);
+      serialize(next);
+      dialog.close();
+      replace(next);
+      run();
+    } catch (e) {
+      error.textContent = e.message;
+    }
+  };
+  dialog.onclose = () => {
+    parsed = null;
+    text = "";
+    selectors = [];
+    target.replaceChildren();
+    apply.onclick = delimiter.onchange = null;
+  };
+  refresh();
+  dialog.showModal();
+  delimiter.focus();
+}
+</script></body></html>
